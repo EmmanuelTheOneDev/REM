@@ -1,0 +1,30 @@
+{
+  "poll_seconds": 5,
+  "idle_seconds": 120,
+  "end_of_day_report": "22:00",
+  "morning_briefing": "08:00",
+  "morning_catch_up_after": "07:00",
+  "open_window_on_report": true,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "ai": {
+    "enabled": true,
+    "provider": "opencode",
+    "command": "opencode",
+    "model": "opencode-go/kimi-k3.2-flash",
+    "auto_generate": false,
+    "auto_generate_morning": true,
+    "timeout_seconds": 120
+  },
+  "rules": [
+    { "type": "meeting", "app_contains": ["teams", "zoom", "meet", "webex", "skype"], "label": "Meetings" },
+    { "type": "media", "app_contains": ["vlc", "mpv", "spotify", "wmplayer", "mpc-hc", "musicbee"], "label": "Media & entertainment" },
+    { "type": "reading", "title_contains": ["pdf", "ebook", "kindle", "readwise", "book", "chapter"], "label": "Reading" },
+    { "type": "project", "app_contains": ["code", "studio", "cursor", "vim", "jetbrains", "devenv"], "label": "Project work" },
+    { "type": "browser", "app_contains": ["chrome", "edge", "firefox", "brave", "opera"], "label": "Browsing & research" },
+    { "type": "writing", "app_contains": ["word", "notion", "obsidian", "onenote", "docs"], "label": "Writing & notes" },
+    { "type": "communication", "app_contains": ["outlook", "mail", "slack", "discord", "telegram", "whatsapp"], "label": "Communication" }
+  ]
+}
